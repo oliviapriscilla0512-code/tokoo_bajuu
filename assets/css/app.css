@@ -1,0 +1,41 @@
+:root {
+    --brand-accent: #7a4f32;
+    --brand-dark: #1b1816;
+}
+
+.product-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #d9d3ce;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(122, 79, 50, 0.16);
+}
+
+.product-card img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.badge-overlay {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+}
+
+.color-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 2px solid #d1d5db;
+    vertical-align: middle;
+}
+
+.variant-option.active {
+    border-color: var(--brand-dark) !important;
+    background-color: var(--brand-dark) !important;
+    color: #fff !important;
+}

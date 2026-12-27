@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk — Toko Baju</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/app.css" rel="stylesheet">
+    <link href="assets/css/theme.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <i class="bi bi-bag-check-fill text-warning me-1"></i> Toko Baju        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog Produk</a></li>
+                <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+            </ul>
+
+            <form class="d-flex me-3 my-2 my-lg-0" action="katalog.html" method="GET">
+                <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Cari baju..." value="">
+                <button class="btn btn-warning btn-sm" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+
+            <ul class="navbar-nav align-items-lg-center gap-2">
+                                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="keranjang.html">
+                            <i class="bi bi-cart3 fs-5"></i>
+                                                        <span class="d-lg-none ms-1">Keranjang</span>
+                        </a>
+                    </li>
+                
+                                    <li class="nav-item"><a class="btn btn-outline-light btn-sm" href="login.html">Masuk</a></li>
+                    <li class="nav-item"><a class="btn btn-warning btn-sm" href="daftar.html">Daftar</a></li>
+                            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow-1 py-4">
+    <div class="container">
+                
+        
+<div class="row g-4">
+    <!-- Sidebar Filter -->
+    <div class="col-lg-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white fw-bold">Filter Produk</div>
+            <div class="card-body small">
+                <form action="katalog.html" method="GET">
+                    <div class="mb-3">
+                        <label class="form-label">Kata Kunci</label>
+                        <input type="text" name="q" class="form-control form-control-sm" value="" placeholder="Nama produk / SKU">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Kategori</label>
+                        <select name="category_id" class="form-select form-select-sm">
+                            <option value="">Semua Kategori</option>
+                                                            <option value="1" >
+                                    Nike                                </option>
+                                                            <option value="2" >
+                                    Puma                                </option>
+                                                            <option value="3" >
+                                    New Balance                                </option>
+                                                            <option value="4" >
+                                    Adidas                                </option>
+                                                            <option value="5" >
+                                    Uniqlo                                </option>
+                                                    </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Merek</label>
+                        <select name="brand_id" class="form-select form-select-sm">
+                            <option value="">Semua Merek</option>
+                                                            <option value="4" >
+                                    Adidas                                </option>
+                                                            <option value="3" >
+                                    New Balance                                </option>
+                                                            <option value="1" >
+                                    Nike                                </option>
+                                                            <option value="2" >
+                                    Puma                                </option>
+                                                            <option value="5" >
+                                    Uniqlo                                </option>
+                                                    </select>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Isi / Ukuran</label>
+                            <select name="size_id" class="form-select form-select-sm">
+                                <option value="">Semua</option>
+                                                                    <option value="1" >
+                                        S                                    </option>
+                                                                    <option value="2" >
+                                        M                                    </option>
+                                                                    <option value="3" >
+                                        L                                    </option>
+                                                                    <option value="4" >
+                                        XL                                    </option>
+                                                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Warna / Shade</label>
+                            <select name="color_id" class="form-select form-select-sm">
+                                <option value="">Semua</option>
+                                                                    <option value="3" >
+                                        Abu                                    </option>
+                                                                    <option value="4" >
+                                        Coklat                                    </option>
+                                                                    <option value="2" >
+                                        Hitam                                    </option>
+                                                                    <option value="1" >
+                                        Original                                    </option>
+                                                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label">Harga Min</label>
+                            <input type="number" name="min_price" class="form-control form-control-sm" value="" min="0">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Harga Maks</label>
+                            <input type="number" name="max_price" class="form-control form-control-sm" value="" min="0">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Urutkan</label>
+                        <select name="sort" class="form-select form-select-sm">
+                            <option value="newest" selected>Terbaru</option>
+                            <option value="popular" >Terlaris</option>
+                            <option value="price_asc" >Harga Terendah</option>
+                            <option value="price_desc" >Harga Tertinggi</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-dark btn-sm">Terapkan Filter</button>
+                        <a href="katalog.html" class="btn btn-outline-secondary btn-sm">Reset</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid Produk -->
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Katalog Produk <span class="text-muted fw-normal small">(27 produk)</span></h5>
+        </div>
+
+                    <div class="row g-3">
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-jaket-hoodie-bulu-sintetis-27.html">
+                                <img src="uploads/products/baju27.jpg" class="card-img-top" alt="Jaket Hoodie Bulu Sintetis">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Uniqlo • Uniqlo</div>
+                                <a href="p-jaket-hoodie-bulu-sintetis-27.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Jaket Hoodie Bulu Sintetis                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.1                                    <span class="text-muted">(362 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 899.000</div>
+                                        <div class="fw-bold text-danger">Rp 699.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="105">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-jaket-hoodie-bulu-sintetis-27.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="105">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-jaket-fleece-lembut-ritsleting-26.html">
+                                <img src="uploads/products/baju26.jpg" class="card-img-top" alt="Jaket Fleece Lembut Ritsleting">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Uniqlo • Uniqlo</div>
+                                <a href="p-jaket-fleece-lembut-ritsleting-26.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Jaket Fleece Lembut Ritsleting                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 5.0                                    <span class="text-muted">(382 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 499.000</div>
+                                        <div class="fw-bold text-danger">Rp 299.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="101">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-jaket-fleece-lembut-ritsleting-26.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="101">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-sweater-uniqlo-25.html">
+                                <img src="uploads/products/baju25.jpg" class="card-img-top" alt="Sweater uniqlo">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Uniqlo • Uniqlo</div>
+                                <a href="p-sweater-uniqlo-25.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Sweater uniqlo                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.5                                    <span class="text-muted">(1382 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.200.000</div>
+                                        <div class="fw-bold text-danger">Rp 550.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="98">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-sweater-uniqlo-25.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="98">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-jaket-sweat-hoodie-24.html">
+                                <img src="uploads/products/baju24.jpg" class="card-img-top" alt="Jaket Sweat Hoodie">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Uniqlo • Uniqlo</div>
+                                <a href="p-jaket-sweat-hoodie-24.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Jaket Sweat Hoodie                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.7                                    <span class="text-muted">(1721 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 800.000</div>
+                                        <div class="fw-bold text-danger">Rp 699.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="93">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-jaket-sweat-hoodie-24.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="93">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-jaket-hoodie-sweat-ritlseting-23.html">
+                                <img src="uploads/products/baju23.jpg" class="card-img-top" alt="Jaket Hoodie Sweat Ritlseting">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Uniqlo • Uniqlo</div>
+                                <a href="p-jaket-hoodie-sweat-ritlseting-23.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Jaket Hoodie Sweat Ritlseting                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 5.0                                    <span class="text-muted">(1983 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.400.000</div>
+                                        <div class="fw-bold text-danger">Rp 799.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="89">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-jaket-hoodie-sweat-ritlseting-23.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="89">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-tracktop-liverpool-adidas-22.html">
+                                <img src="uploads/products/baju22.jpg" class="card-img-top" alt="Tracktop Liverpool Adidas">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Adidas • Adidas</div>
+                                <a href="p-tracktop-liverpool-adidas-22.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Tracktop Liverpool Adidas                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 5.0                                    <span class="text-muted">(1230 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.200.000</div>
+                                        <div class="fw-bold text-danger">Rp 899.900</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="85">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-tracktop-liverpool-adidas-22.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="85">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-hoodie-sportwear-adidas-21.html">
+                                <img src="uploads/products/baju21.jpg" class="card-img-top" alt="Hoodie Sportwear Adidas">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Adidas • Adidas</div>
+                                <a href="p-hoodie-sportwear-adidas-21.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Hoodie Sportwear Adidas                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 5.0                                    <span class="text-muted">(932 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.000.000</div>
+                                        <div class="fw-bold text-danger">Rp 877.500</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="81">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-hoodie-sportwear-adidas-21.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="81">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-hoodie-spacer-adidas-20.html">
+                                <img src="uploads/products/baju20.jpg" class="card-img-top" alt="Hoodie Spacer Adidas">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Adidas • Adidas</div>
+                                <a href="p-hoodie-spacer-adidas-20.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Hoodie Spacer Adidas                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 5.0                                    <span class="text-muted">(742 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.000.000</div>
+                                        <div class="fw-bold text-danger">Rp 900.999</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="77">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-hoodie-spacer-adidas-20.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="77">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-hoodie-jude-bellingham-adidas-19.html">
+                                <img src="uploads/products/baju19.jpg" class="card-img-top" alt="Hoodie Jude Bellingham Adidas">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Adidas • Adidas</div>
+                                <a href="p-hoodie-jude-bellingham-adidas-19.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Hoodie Jude Bellingham Adidas                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.6                                    <span class="text-muted">(703 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 990.000</div>
+                                        <div class="fw-bold text-danger">Rp 700.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="73">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-hoodie-jude-bellingham-adidas-19.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="73">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-hoodie-own-adidas-18.html">
+                                <img src="uploads/products/baju18.jpg" class="card-img-top" alt="Hoodie Own Adidas">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Adidas • Adidas</div>
+                                <a href="p-hoodie-own-adidas-18.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Hoodie Own Adidas                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.7                                    <span class="text-muted">(903 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.200.000</div>
+                                        <div class="fw-bold text-danger">Rp 1.000.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="69">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-hoodie-own-adidas-18.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="69">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-new-balance-sport-17.html">
+                                <img src="uploads/products/baju17.jpg" class="card-img-top" alt="New Balance Sport">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">New Balance • New Balance</div>
+                                <a href="p-new-balance-sport-17.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    New Balance Sport                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1346 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.400.000</div>
+                                        <div class="fw-bold text-danger">Rp 899.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="65">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-new-balance-sport-17.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="65">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-new-balance-shohei-16.html">
+                                <img src="uploads/products/baju16.jpg" class="card-img-top" alt="New Balance Shohei">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">New Balance • New Balance</div>
+                                <a href="p-new-balance-shohei-16.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    New Balance Shohei                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.5                                    <span class="text-muted">(938 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 3.000.000</div>
+                                        <div class="fw-bold text-danger">Rp 2.299.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="61">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-new-balance-shohei-16.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="61">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-new-balance-ghica-15.html">
+                                <img src="uploads/products/baju15.jpg" class="card-img-top" alt="New Balance Ghica">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">New Balance • New Balance</div>
+                                <a href="p-new-balance-ghica-15.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    New Balance Ghica                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(891 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.450.000</div>
+                                        <div class="fw-bold text-danger">Rp 1.119.300</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="57">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-new-balance-ghica-15.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="57">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-new-balance-athletics-14.html">
+                                <img src="uploads/products/baju14.jpg" class="card-img-top" alt="New Balance Athletics">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">New Balance • New Balance</div>
+                                <a href="p-new-balance-athletics-14.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    New Balance Athletics                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.0                                    <span class="text-muted">(89 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.500.000</div>
+                                        <div class="fw-bold text-danger">Rp 1.049.300</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="53">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-new-balance-athletics-14.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="53">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-new-balance-trackside-13.html">
+                                <img src="uploads/products/baju13.jpg" class="card-img-top" alt="New Balance Trackside">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">New Balance • New Balance</div>
+                                <a href="p-new-balance-trackside-13.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    New Balance Trackside                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(980 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 2.000.000</div>
+                                        <div class="fw-bold text-danger">Rp 1.099.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="49">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-new-balance-trackside-13.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="49">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-sweatshirt-oversized-grafis-12.html">
+                                <img src="uploads/products/baju12.jpg" class="card-img-top" alt="Sweatshirt Oversized Grafis">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Puma • Puma</div>
+                                <a href="p-sweatshirt-oversized-grafis-12.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Sweatshirt Oversized Grafis                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 5.0                                    <span class="text-muted">(3200 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 2.300.000</div>
+                                        <div class="fw-bold text-danger">Rp 2.000.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="45">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-sweatshirt-oversized-grafis-12.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="45">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-jersey-lengan-panjang-mclaren-11.html">
+                                <img src="uploads/products/baju11.jpg" class="card-img-top" alt="Jersey Lengan Panjang McLAREN">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Puma • Puma</div>
+                                <a href="p-jersey-lengan-panjang-mclaren-11.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Jersey Lengan Panjang McLAREN                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1200 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.900.000</div>
+                                        <div class="fw-bold text-danger">Rp 1.694.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="41">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-jersey-lengan-panjang-mclaren-11.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="41">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-jaket-mclaren-racing-10.html">
+                                <img src="uploads/products/baju10.jpg" class="card-img-top" alt="Jaket McLAREN Racing">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Puma • Puma</div>
+                                <a href="p-jaket-mclaren-racing-10.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Jaket McLAREN Racing                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1800 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.700.000</div>
+                                        <div class="fw-bold text-danger">Rp 699.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="37">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-jaket-mclaren-racing-10.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="37">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-jaket-lari-puma-9.html">
+                                <img src="uploads/products/baju09.jpg" class="card-img-top" alt="Jaket Lari Puma">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Puma • Puma</div>
+                                <a href="p-jaket-lari-puma-9.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Jaket Lari Puma                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.500.000</div>
+                                        <div class="fw-bold text-danger">Rp 990.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="33">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-jaket-lari-puma-9.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="33">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-jaket-track-t7-love-8.html">
+                                <img src="uploads/products/baju08.jpg" class="card-img-top" alt="Jaket Track T7 Love">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Puma • Puma</div>
+                                <a href="p-jaket-track-t7-love-8.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Jaket Track T7 Love                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(1900 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.900.000</div>
+                                        <div class="fw-bold text-danger">Rp 1.799.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="29">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-jaket-track-t7-love-8.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="29">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-pumaxrose-7.html">
+                                <img src="uploads/products/baju07.jpg" class="card-img-top" alt="PUMAxROSÉ">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Puma • Puma</div>
+                                <a href="p-pumaxrose-7.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    PUMAxROSÉ                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.9                                    <span class="text-muted">(3200 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 3.000.000</div>
+                                        <div class="fw-bold text-danger">Rp 2.000.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="25">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-pumaxrose-7.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="25">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-nike-kobe-6.html">
+                                <img src="uploads/products/baju06.jpg" class="card-img-top" alt="Nike Kobe">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Nike • Nike</div>
+                                <a href="p-nike-kobe-6.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Nike Kobe                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.0                                    <span class="text-muted">(2100 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 900.000</div>
+                                        <div class="fw-bold text-danger">Rp 879.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="21">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-nike-kobe-6.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="21">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-jordan-flight-club-fleece-5.html">
+                                <img src="uploads/products/baju05.jpg" class="card-img-top" alt="Jordan Flight Club Fleece">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Nike • Nike</div>
+                                <a href="p-jordan-flight-club-fleece-5.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Jordan Flight Club Fleece                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(950 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.500.000</div>
+                                        <div class="fw-bold text-danger">Rp 1.000.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="17">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-jordan-flight-club-fleece-5.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="17">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-nike-icon-4.html">
+                                <img src="uploads/products/baju04.jpg" class="card-img-top" alt="Nike Icon">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Nike • Nike</div>
+                                <a href="p-nike-icon-4.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Nike Icon                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.9                                    <span class="text-muted">(1800 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 600.000</div>
+                                        <div class="fw-bold text-danger">Rp 450.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="13">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-nike-icon-4.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="13">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-nike-tech-3.html">
+                                <img src="uploads/products/baju03.jpg" class="card-img-top" alt="Nike Tech">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Nike • Nike</div>
+                                <a href="p-nike-tech-3.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Nike Tech                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.5                                    <span class="text-muted">(2300 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 900.000</div>
+                                        <div class="fw-bold text-danger">Rp 700.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="9">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-nike-tech-3.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="9">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-nike-club-2.html">
+                                <img src="uploads/products/baju02.jpg" class="card-img-top" alt="Nike Club">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Nike • Nike</div>
+                                <a href="p-nike-club-2.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Nike Club                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 4.8                                    <span class="text-muted">(850 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 1.100.000</div>
+                                        <div class="fw-bold text-danger">Rp 990.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="5">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-nike-club-2.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="5">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                                                        <div class="col-6 col-md-4">
+                        <div class="card product-card h-100 position-relative">
+                            <div class="badge-overlay d-flex flex-column gap-1">
+                                <span class="badge bg-danger">Diskon</span>                                                            </div>
+                            <a href="p-authentic-nike-veste-1.html">
+                                <img src="uploads/products/baju01.jpg" class="card-img-top" alt="Authentic Nike Veste">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="small text-muted">Nike • Nike</div>
+                                <a href="p-authentic-nike-veste-1.html" class="fw-semibold text-dark text-decoration-none mb-2">
+                                    Authentic Nike Veste                                </a>
+                                <div class="small text-warning mb-2">
+                                    ★ 5.0                                    <span class="text-muted">(1200 terjual)</span>
+                                </div>
+                                <div class="mt-auto">
+                                                                            <div class="small text-muted text-decoration-line-through">Rp 7.000.000</div>
+                                        <div class="fw-bold text-danger">Rp 5.000.000</div>
+                                                                    </div>
+<div class="baju-card-actions">
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="1">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-sm baju-btn-cart">Keranjang</button>
+        </form>
+    
+    <a href="p-authentic-nike-veste-1.html" class="btn btn-sm baju-btn-detail">Detail</a>
+
+            <form method="POST" action="demo.html" class="baju-action-form">
+            <input type="hidden" name="csrf_token" value="">            <input type="hidden" name="variant_id" value="1">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="redirect" value="checkout">
+            <button type="submit" class="btn btn-sm baju-btn-checkout">Checkout</button>
+        </form>
+    </div>
+                            </div>
+                        </div>
+                    </div>
+                            </div>
+
+            <!-- Pagination -->
+                        </div>
+</div>    </div>
+</main>
+
+<footer class="bg-dark text-light py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <div>
+            <strong>Toko Baju</strong> &copy; 2026. Toko Baju Online untuk Gaya Harianmu.
+        </div>
+        <div class="small text-secondary">
+            <a href="katalog.html" class="text-secondary text-decoration-none me-3">Katalog</a>
+            <a href="kontak.html" class="text-secondary text-decoration-none">Hubungi Kami</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Asisten Toko Baju -->
+<button id="bajuAssistantToggle" class="baju-fab" type="button" aria-expanded="false" aria-controls="bajuAssistant">
+    <span class="baju-fab-icon" aria-hidden="true">💬</span>
+    <span>Asisten Toko Baju</span>
+</button>
+<section id="bajuAssistant" class="baju-panel" hidden aria-label="Asisten Toko Baju">
+    <header class="baju-head">
+        <div>
+            <strong>Asisten Toko Baju</strong>
+            <small>Tanya seputar belanja di sini</small>
+        </div>
+        <button type="button" class="baju-close" aria-label="Tutup">&times;</button>
+    </header>
+    <div class="baju-body" id="bajuMessages" aria-live="polite"></div>
+    <div class="baju-chips" id="bajuChips"></div>
+    <form class="baju-form" id="bajuForm" autocomplete="off">
+        <input id="bajuInput" type="text" placeholder="Ketik pertanyaanmu..." aria-label="Tulis pertanyaan">
+        <button type="submit">Kirim</button>
+    </form>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/assistant.js"></script>
+<script src="data.js"></script><script src="demo.js"></script></body>
+</html>
